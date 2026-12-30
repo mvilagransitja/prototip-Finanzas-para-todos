@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test de conocimientos financieros | Prototipo académico no oficial</title>
+  <meta name="description" content="Test inicial y de seguimiento para medir el progreso. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html" aria-current="page">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion">
+      <div class="ancho">
+        <h1>¿Cuánto sabes de finanzas?</h1>
+        <p data-sencilla="Contesta 10 preguntas. Después aprende. Luego haz otro test.">Mide tu punto de partida, sigue tu itinerario y vuelve para comprobar lo aprendido con preguntas nuevas.</p>
+        <div id="zona-test" style="margin-top:2.5rem"><noscript><p>El test necesita JavaScript.</p></noscript></div>
+        <p class="nota" style="margin-top:3rem">Las preguntas sobre inflación, interés compuesto y diversificación adaptan las tres preguntas de Annamaria Lusardi y Olivia Mitchell, usadas en todo el mundo. El cuestionario completo es de elaboración propia y no está validado estadísticamente.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/test.js"></script>
+</body>
+</html>

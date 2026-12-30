@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente (demostración) | Prototipo académico no oficial</title>
+  <meta name="description" content="Demostración de un asistente de educación financiera. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html" aria-current="page">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion">
+      <div class="ancho dos">
+        <div>
+          <h1>Pregunta sin apuro</h1>
+          <p data-sencilla="Escribe tu duda. El asistente te contesta con palabras fáciles.">Un asistente así resolvería dudas con palabras corrientes, citaría contenidos oficiales y te llevaría a la herramienta adecuada.</p>
+          <h2 style="font-size:1.3rem;margin-top:2rem">Prueba con una de estas</h2>
+          <ul class="chips" id="sugerencias">
+            <li><button type="button">¿Qué diferencia hay entre TIN y TAE?</button></li>
+            <li><button type="button">1.000 € al 3 % durante 10 años</button></li>
+            <li><button type="button">¿Cómo detecto un fraude?</button></li>
+            <li><button type="button">¿Cómo empiezo a ahorrar?</button></li>
+            <li><button type="button">¿En qué invierto mi dinero?</button></li>
+            <li><button type="button">¿Está seguro mi dinero si el banco quiebra?</button></li>
+          </ul>
+          <h2 style="font-size:1.3rem;margin-top:2.2rem">Qué haría y qué no la versión real</h2>
+          <ul>
+            <li>Respondería solo a partir de contenidos revisados y mostraría la fuente.</li>
+            <li>No recomendaría productos, entidades ni inversiones concretas.</li>
+            <li>Diría que no lo sabe en vez de inventar una respuesta.</li>
+            <li>Avisaría si alguien escribe un dato personal o bancario.</li>
+          </ul>
+        </div>
+        <div class="chat">
+          <p class="chat-aviso"><strong>Esto es una demostración.</strong> No hay una IA conectada: las respuestas están escritas de antemano y se eligen por palabras clave. Nada de lo que escribes sale de tu navegador.</p>
+          <div class="mensajes" id="mensajes" role="log" aria-live="polite" aria-label="Conversación" tabindex="0">
+            <div class="msj bot"><span class="oculto">Asistente: </span><p>Hola. ¿Qué duda tienes sobre tu dinero? No escribas datos personales ni bancarios.</p></div>
+          </div>
+          <form id="form-chat">
+            <label class="oculto" for="consulta">Tu pregunta</label>
+            <input type="text" id="consulta" maxlength="300" autocomplete="off" placeholder="Escribe tu pregunta">
+            <button class="boton">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/asistente.js"></script>
+</body>
+</html>

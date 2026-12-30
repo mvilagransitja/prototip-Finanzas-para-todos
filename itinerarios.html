@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Itinerarios por etapa de la vida | Prototipo académico no oficial</title>
+  <meta name="description" content="Seis itinerarios de cuatro pasos según tu momento. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html" aria-current="page">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion">
+      <div class="ancho">
+        <h1>Tu itinerario</h1>
+        <p data-sencilla="Elige tu etapa. Haz los pasos poco a poco.">Elige tu momento y sigue los cuatro pasos a tu ritmo. Marca los que hayas hecho para continuar otro día.</p>
+        <nav aria-label="Etapas"><ul class="selector">
+          <li class="c1"><a href="#jovenes">Primeros ingresos<small>16 a 24 años</small></a></li>
+          <li class="c2"><a href="#independizarse">Independizarse<small>25 a 34 años</small></a></li>
+          <li class="c3"><a href="#familia">Familia y vivienda<small>35 a 49 años</small></a></li>
+          <li class="c4"><a href="#antes-jubilacion">Antes de jubilarte<small>50 a 64 años</small></a></li>
+          <li class="c5"><a href="#mayores">Ya jubilado<small>65 o más años</small></a></li>
+          <li class="c6"><a href="#negocio">Autónomos y pymes<small>A cualquier edad</small></a></li>
+        </ul></nav>
+
+        <section class="etapa" id="jovenes" aria-labelledby="t-jovenes">
+          <h2 id="t-jovenes">Primeros ingresos</h2>
+          <p data-sencilla="Empiezas a tener tu dinero. Aprende con cantidades pequeñas.">Empiezas a manejar tu propio dinero. Con cantidades pequeñas se aprende lo mismo y los errores salen más baratos.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Abre una cuenta y mira qué te cobran</h3><p>Antes de firmar, pregunta por las comisiones y por las condiciones para no pagarlas. Que sea gratis hoy no significa que lo sea siempre.</p><p><a href="https://www.finanzasparatodos.es/como-cuidar-tu-entorno">El banco y yo, en la web oficial</a></p></div>
+            <label class="hecho"><input type="checkbox" id="jovenes-1"> Hecho<span class="oculto">: Abre una cuenta y mira qué te cobran</span></label>
+          </li>
+          <li>
+            <div><h3>2. Reparte tu primer ingreso</h3><p>Decide qué parte gastas y qué parte guardas el mismo día que cobras. Lo que apartas al principio cuesta menos que lo que intentas salvar a fin de mes.</p><p><a href="asistente.html?p=presupuesto">Preguntar cómo hacer un presupuesto</a></p></div>
+            <label class="hecho"><input type="checkbox" id="jovenes-2"> Hecho<span class="oculto">: Reparte tu primer ingreso</span></label>
+          </li>
+          <li>
+            <div><h3>3. Comprueba lo que hace el tiempo</h3><p>Prueba a guardar 30 € al mes durante 10 años y después durante 40. La diferencia no está solo en lo que pones.</p><p><a href="simuladores.html#compuesto">Simulador de interés compuesto</a></p></div>
+            <label class="hecho"><input type="checkbox" id="jovenes-3"> Hecho<span class="oculto">: Comprueba lo que hace el tiempo</span></label>
+          </li>
+          <li>
+            <div><h3>4. Desconfía del dinero fácil</h3><p>Los anuncios de inversión en redes que prometen ganancias rápidas y sin riesgo son la señal de fraude más clara.</p><p><a href="asistente.html?p=fraude">Cómo detectar un fraude</a></p></div>
+            <label class="hecho"><input type="checkbox" id="jovenes-4"> Hecho<span class="oculto">: Desconfía del dinero fácil</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <section class="etapa" id="independizarse" aria-labelledby="t-independizarse">
+          <h2 id="t-independizarse">Independizarse</h2>
+          <p data-sencilla="Vas a pagar un alquiler y otras facturas. Calcula antes de firmar.">Llegan los primeros compromisos fijos: alquiler, suministros, quizá un préstamo. Conviene saber cuánto pesan antes de firmar.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Calcula cuánto te cuesta vivir solo</h3><p>Suma alquiler, suministros, comida, transporte y seguros. Compáralo con lo que te llega al banco, no con el sueldo bruto.</p><p><a href="https://www.finanzasparatodos.es/herramientas/mipresupuesto">Herramienta oficial «Mi presupuesto»</a></p></div>
+            <label class="hecho"><input type="checkbox" id="independizarse-1"> Hecho<span class="oculto">: Calcula cuánto te cuesta vivir solo</span></label>
+          </li>
+          <li>
+            <div><h3>2. Reúne un fondo para imprevistos</h3><p>Una referencia habitual es tener entre tres y seis meses de gastos en una cuenta de la que puedas sacar el dinero enseguida.</p><p><a href="simuladores.html#ahorro">Simulador de ahorro remunerado</a></p></div>
+            <label class="hecho"><input type="checkbox" id="independizarse-2"> Hecho<span class="oculto">: Reúne un fondo para imprevistos</span></label>
+          </li>
+          <li>
+            <div><h3>3. Aprende a comparar préstamos</h3><p>Para el mismo importe y plazo, compara la TAE. Una cuota baja puede esconder un plazo largo y más intereses.</p><p><a href="asistente.html?p=deudas">Preguntar cómo ordenar mis deudas</a></p></div>
+            <label class="hecho"><input type="checkbox" id="independizarse-3"> Hecho<span class="oculto">: Aprende a comparar préstamos</span></label>
+          </li>
+          <li>
+            <div><h3>4. Mira si tu ahorro pierde valor</h3><p>Si tu cuenta no te paga nada, la subida de los precios se come una parte cada año.</p><p><a href="simuladores.html#inflacion">Simulador de inflación</a></p></div>
+            <label class="hecho"><input type="checkbox" id="independizarse-4"> Hecho<span class="oculto">: Mira si tu ahorro pierde valor</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <section class="etapa" id="familia" aria-labelledby="t-familia">
+          <h2 id="t-familia">Familia y vivienda</h2>
+          <p data-sencilla="Tienes muchos gastos a la vez. La casa suele ser el más grande.">Es la etapa con más gastos a la vez. La vivienda suele ser la decisión más cara, así que merece más tiempo que ninguna otra.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Ponle límite a tus cuotas</h3><p>Una referencia habitual es que todas tus cuotas juntas no pasen del 35 % de los ingresos netos de casa.</p><p><a href="asistente.html?p=hipoteca">¿Cuánta hipoteca me puedo permitir?</a></p></div>
+            <label class="hecho"><input type="checkbox" id="familia-1"> Hecho<span class="oculto">: Ponle límite a tus cuotas</span></label>
+          </li>
+          <li>
+            <div><h3>2. Compara alquilar y comprar</h3><p>Incluye la entrada, los impuestos, el mantenimiento y los años que piensas quedarte.</p><p><a href="https://www.finanzasparatodos.es/herramientas/comprar-o-alquilar">Herramienta oficial «Alquilar o comprar»</a></p></div>
+            <label class="hecho"><input type="checkbox" id="familia-2"> Hecho<span class="oculto">: Compara alquilar y comprar</span></label>
+          </li>
+          <li>
+            <div><h3>3. Pon objetivos con fecha</h3><p>Estudios, coche, reforma: cada uno con su importe y su plazo. Así sabes cuánto apartar al mes.</p><p><a href="simuladores.html#ahorro">Simulador de ahorro remunerado</a></p></div>
+            <label class="hecho"><input type="checkbox" id="familia-3"> Hecho<span class="oculto">: Pon objetivos con fecha</span></label>
+          </li>
+          <li>
+            <div><h3>4. Habla de dinero en casa</h3><p>Los niños aprenden viendo cómo decidís. Un presupuesto pequeño para una salida ya es una buena lección.</p><p><a href="https://www.finanzasparatodos.es/como-cuidar-tu-entorno/#familia">La familia, en la web oficial</a></p></div>
+            <label class="hecho"><input type="checkbox" id="familia-4"> Hecho<span class="oculto">: Habla de dinero en casa</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <section class="etapa" id="antes-jubilacion" aria-labelledby="t-antes-jubilacion">
+          <h2 id="t-antes-jubilacion">Antes de jubilarte</h2>
+          <p data-sencilla="Prepara tu jubilación. Mira cuánto cobrarás y cuánto gastarás.">Todavía hay margen para ajustar el plan. Lo importante es conocer la diferencia entre lo que cobrarás y lo que necesitarás.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Estima tu pensión</h3><p>Consulta tu vida laboral y calcula una estimación. Hazlo con tiempo, porque los años cotizados cambian mucho el resultado.</p><p><a href="https://www.finanzasparatodos.es/como-preparar-mi-jubilacion">Cómo preparar tu jubilación</a></p></div>
+            <label class="hecho"><input type="checkbox" id="antes-jubilacion-1"> Hecho<span class="oculto">: Estima tu pensión</span></label>
+          </li>
+          <li>
+            <div><h3>2. Calcula cuánto te faltará</h3><p>Resta la pensión estimada a tus gastos previstos. Ten en cuenta que esos gastos también subirán con los precios.</p><p><a href="simuladores.html#inflacion">Simulador de inflación</a></p></div>
+            <label class="hecho"><input type="checkbox" id="antes-jubilacion-2"> Hecho<span class="oculto">: Calcula cuánto te faltará</span></label>
+          </li>
+          <li>
+            <div><h3>3. Revisa el riesgo de tus ahorros</h3><p>Cuanto menos falta para usar el dinero, menos tiempo hay para recuperarse de una caída.</p><p><a href="asistente.html?p=riesgo">Preguntar por el riesgo</a></p></div>
+            <label class="hecho"><input type="checkbox" id="antes-jubilacion-3"> Hecho<span class="oculto">: Revisa el riesgo de tus ahorros</span></label>
+          </li>
+          <li>
+            <div><h3>4. Reduce deudas antes de jubilarte</h3><p>Una cuota que hoy es cómoda puede pesar mucho más con una pensión. Empieza por la deuda con la TAE más alta.</p><p><a href="asistente.html?p=deudas">Preguntar cómo ordenar mis deudas</a></p></div>
+            <label class="hecho"><input type="checkbox" id="antes-jubilacion-4"> Hecho<span class="oculto">: Reduce deudas antes de jubilarte</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <section class="etapa" id="mayores" aria-labelledby="t-mayores">
+          <h2 id="t-mayores">Ya jubilado</h2>
+          <p data-sencilla="Cuida tu dinero. No des tus claves a nadie.">El objetivo es vivir tranquilo con lo que tienes, sin pagar de más y sin que nadie se aproveche.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Aprende a reconocer un engaño</h3><p>Tu banco no te pide las claves por teléfono, SMS o correo. Si te meten prisa, cuelga y llama tú al número oficial.</p><p><a href="asistente.html?p=fraude">Cómo detectar un fraude</a></p></div>
+            <label class="hecho"><input type="checkbox" id="mayores-1"> Hecho<span class="oculto">: Aprende a reconocer un engaño</span></label>
+          </li>
+          <li>
+            <div><h3>2. Paga solo las comisiones justas</h3><p>Existe una cuenta de pago básica con comisión limitada, que puede ser gratuita si estás en situación de vulnerabilidad.</p><p><a href="asistente.html?p=basica">Preguntar por la cuenta básica</a></p></div>
+            <label class="hecho"><input type="checkbox" id="mayores-2"> Hecho<span class="oculto">: Paga solo las comisiones justas</span></label>
+          </li>
+          <li>
+            <div><h3>3. Protege tus ahorros de los precios</h3><p>Mira cuánto pierde el dinero que tienes parado y si una cuenta remunerada compensa una parte.</p><p><a href="simuladores.html#inflacion">Simulador de inflación</a></p></div>
+            <label class="hecho"><input type="checkbox" id="mayores-3"> Hecho<span class="oculto">: Protege tus ahorros de los precios</span></label>
+          </li>
+          <li>
+            <div><h3>4. Elige a alguien de confianza</h3><p>Acuerda con esa persona que la llamarás antes de firmar o enviar dinero si algo te parece raro. No le des tus claves.</p><p><a href="https://www.finanzasparatodos.es/como-cuidar-tu-entorno">Cuidar tu entorno, en la web oficial</a></p></div>
+            <label class="hecho"><input type="checkbox" id="mayores-4"> Hecho<span class="oculto">: Elige a alguien de confianza</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <section class="etapa" id="negocio" aria-labelledby="t-negocio">
+          <h2 id="t-negocio">Autónomos y pymes</h2>
+          <p data-sencilla="Tienes un negocio. No mezcles su dinero con el tuyo.">Muchos negocios que venden bien se quedan sin caja. Separar cuentas y anticipar cobros evita la mayoría de los sustos.</p>
+          <p class="cuenta" aria-live="polite">0 de 4 pasos hechos</p>
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <ol class="pasos">
+          <li>
+            <div><h3>1. Separa tu dinero y el del negocio</h3><p>Usa cuentas distintas y ponte un sueldo. Así sabrás si el negocio se mantiene por sí solo.</p><p><a href="https://www.finanzasparatodos.es/como-cuidar-tu-entorno">Contenidos oficiales sobre el trabajo</a></p></div>
+            <label class="hecho"><input type="checkbox" id="negocio-1"> Hecho<span class="oculto">: Separa tu dinero y el del negocio</span></label>
+          </li>
+          <li>
+            <div><h3>2. Aparta los impuestos de cada factura</h3><p>El IVA que cobras y las retenciones no son tuyos. Guárdalos en otra cuenta hasta que toque pagarlos.</p><p><a href="simuladores.html#ahorro">Simular ese ahorro</a></p></div>
+            <label class="hecho"><input type="checkbox" id="negocio-2"> Hecho<span class="oculto">: Aparta los impuestos de cada factura</span></label>
+          </li>
+          <li>
+            <div><h3>3. Prevé la caja de tres meses</h3><p>Apunta cuándo cobras y cuándo pagas de verdad. Un cliente que paga a 60 días te obliga a financiarle.</p><p><a href="asistente.html?p=presupuesto">Preguntar por el presupuesto</a></p></div>
+            <label class="hecho"><input type="checkbox" id="negocio-3"> Hecho<span class="oculto">: Prevé la caja de tres meses</span></label>
+          </li>
+          <li>
+            <div><h3>4. Compara la financiación por su coste total</h3><p>Mira la TAE, las comisiones y las garantías que te piden. Evita respaldar deudas del negocio con tu vivienda sin entender lo que arriesgas.</p><p><a href="simuladores.html#compuesto">Ver cómo crece una deuda</a></p></div>
+            <label class="hecho"><input type="checkbox" id="negocio-4"> Hecho<span class="oculto">: Compara la financiación por su coste total</span></label>
+          </li>
+          </ol>
+        </section>
+
+        <div class="acciones"><a class="boton" href="test.html">Comprobar lo aprendido</a></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/itinerarios.js"></script>
+</body>
+</html>

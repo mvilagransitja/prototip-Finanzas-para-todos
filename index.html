@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzas para Todos: propuesta de rediseño | Prototipo académico no oficial</title>
+  <meta name="description" content="Educación financiera por etapas de la vida, con simuladores y test. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="ancho">
+        <div>
+          <h1>Entiende tu dinero en cada etapa de la vida</h1>
+          <p data-sencilla="Aquí aprendes a usar mejor tu dinero. Es gratis.">Elige tu momento, prueba con tus números y comprueba lo que has aprendido.</p>
+          <div class="acciones">
+            <a class="boton" href="itinerarios.html">Elegir mi etapa</a>
+            <a class="boton linea" href="test.html">Hacer el test</a>
+          </div>
+        </div>
+        <div class="ticket" id="ticket">
+          <h2>Una compra cualquiera</h2>
+          <p id="t-cuando">Hoy</p>
+          <table>
+            <caption class="oculto">Precio de cada producto en el momento elegido</caption>
+            <tbody>
+            <tr data-precio="1.2"><td>Pan</td><td>1,20 €</td></tr>
+            <tr data-precio="5.7"><td>Leche, 6 litros</td><td>5,70 €</td></tr>
+            <tr data-precio="2.9"><td>Huevos, una docena</td><td>2,90 €</td></tr>
+            <tr data-precio="5.2"><td>Aceite de oliva, 1 litro</td><td>5,20 €</td></tr>
+            <tr data-precio="4.6"><td>Fruta, 2 kilos</td><td>4,60 €</td></tr>
+            <tr data-precio="3.9"><td>Café, 250 gramos</td><td>3,90 €</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td id="t-total">23,50 €</td></tr></tfoot>
+          </table>
+          <label for="t-anios">¿Y dentro de unos años?</label>
+          <input type="range" id="t-anios" min="0" max="30" value="10">
+          <p id="t-frase" aria-live="polite">Mueve el control para ver cuánto costaría más adelante.</p>
+          <p class="nota">Precios de ejemplo. Suben un 2 % al año, el objetivo de inflación del Banco Central Europeo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="ancho">
+        <h2>¿En qué momento estás?</h2>
+        <p data-sencilla="Elige la opción que más se parece a tu vida. Verás cuatro pasos.">Cada itinerario tiene cuatro pasos ordenados, con una herramienta para practicar en cada uno. Las edades son orientativas.</p>
+        <ul class="etapas">
+          <li class="c1"><a href="itinerarios.html#jovenes"><strong>Primeros ingresos</strong><span><b>16 a 24 años</b><br>Tu primera cuenta, tu primera nómina y tus primeros gastos.</span></a></li>
+          <li class="c2"><a href="itinerarios.html#independizarse"><strong>Independizarse</strong><span><b>25 a 34 años</b><br>Alquiler, contrato de trabajo y un colchón para imprevistos.</span></a></li>
+          <li class="c3"><a href="itinerarios.html#familia"><strong>Familia y vivienda</strong><span><b>35 a 49 años</b><br>Hipoteca, hijos y gastos que se acumulan.</span></a></li>
+          <li class="c4"><a href="itinerarios.html#antes-jubilacion"><strong>Antes de jubilarte</strong><span><b>50 a 64 años</b><br>Cuánto cobrarás, cuánto necesitarás y cómo cubrir la diferencia.</span></a></li>
+          <li class="c5"><a href="itinerarios.html#mayores"><strong>Ya jubilado</strong><span><b>65 o más años</b><br>Administrar la pensión y protegerte de los fraudes.</span></a></li>
+          <li class="c6"><a href="itinerarios.html#negocio"><strong>Autónomos y pymes</strong><span><b>A cualquier edad</b><br>Separar cuentas, vigilar la caja y financiarte con cabeza.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion tenue">
+      <div class="ancho">
+        <h2>Haz cuentas con tus propios números</h2>
+        <ul class="lista-sim">
+          <li><a href="simuladores.html#inflacion"><strong>Inflación</strong><span>Cuánto podrás comprar mañana con el dinero que hoy tienes guardado.</span><b>Calcular</b></a></li>
+          <li><a href="simuladores.html#ahorro"><strong>Ahorro remunerado</strong><span>Qué te queda de verdad después de impuestos y de la subida de precios.</span><b>Calcular</b></a></li>
+          <li><a href="simuladores.html#compuesto"><strong>Interés compuesto</strong><span>Qué pasa cuando los intereses también generan intereses.</span><b>Calcular</b></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="ancho dos">
+        <div>
+          <h2>Mide lo que aprendes, no solo lo que lees</h2>
+          <p data-sencilla="Haz un test ahora y otro más tarde. Así ves lo que has aprendido.">Haz un test de diez preguntas antes de empezar y otro distinto después de tu itinerario. Verás en qué has mejorado, bloque a bloque.</p>
+          <div class="acciones"><a class="boton" href="test.html">Empezar el test inicial</a></div>
+        </div>
+        <div>
+          <div class="chat">
+            <p class="chat-aviso"><strong>Demostración.</strong> Respuestas preparadas, sin IA conectada.</p>
+            <div class="mensajes">
+              <div class="msj yo"><p>¿Qué diferencia hay entre TIN y TAE?</p></div>
+              <div class="msj bot"><p>El TIN es solo el interés. La TAE añade comisiones, otros gastos y la frecuencia de los pagos.</p></div>
+            </div>
+          </div>
+          <p style="margin-top:1rem"><a href="asistente.html">Probar el asistente</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion tenue">
+      <div class="ancho">
+        <h2>¿Das clase?</h2>
+        <p>Prepara una sesión de 30 o 55 minutos y compara los resultados de tu grupo antes y después, sin recoger nombres.</p>
+        <p><a href="docentes.html">Ir al espacio para docentes</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>
