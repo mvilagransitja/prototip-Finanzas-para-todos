@@ -141,6 +141,7 @@ html.contraste .etapas a{border:1px solid #fff}
 .campo .num span{min-width:2.6rem;color:var(--tinta-2)}
 .campo .error{color:var(--mal);font-weight:600;font-size:.92rem;margin:.2rem 0 0}
 .campo .chips{margin-top:.4rem} .campo .chips button{font-size:.9rem;padding:.3rem .55rem}
+.riesgo{background:var(--aviso);color:var(--sobre-aviso);padding:.7rem 1rem;max-width:none}
 .resultado{font:750 clamp(2.4rem,1.6rem + 3vw,3.6rem)/1 var(--titular);margin:.15em 0 .25em;letter-spacing:-.02em}
 .desglose{display:flex;flex-wrap:wrap;gap:.8rem 2.5rem;margin:1.2rem 0;padding:0}
 .desglose dt{color:var(--tinta-2);font-size:.95rem} .desglose dd{margin:0;font-weight:700;font-size:1.25rem}
