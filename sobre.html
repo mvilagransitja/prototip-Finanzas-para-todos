@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre el prototipo | Prototipo académico no oficial</title>
+  <meta name="description" content="Origen, mejoras propuestas, fuentes y límites del prototipo. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion">
+      <div class="ancho">
+        <h1>Sobre el prototipo</h1>
+        <p>Este es un trabajo académico no oficial. Propone mejoras para la web <a href="https://www.finanzasparatodos.es/">Finanzas para Todos</a>, del Plan de Educación Financiera. No está hecho, encargado ni revisado por el Banco de España, la CNMV o el Ministerio de Economía.</p>
+        <h2 style="margin-top:2.5rem">Por qué hace falta</h2>
+        <p>La evaluación externa de la actividad de educación financiera del Banco de España señala que Finanzas para Todos tuvo en 2024 unas 39.000 visitas y lo interpreta como una interacción digital limitada (<a href="https://www.bde.es/f/webbe/INF/MenuHorizontal/SobreElBanco/oficina_evaluaciones/evaluaciones/Report_VF_Evaluation_of_the_Financial_Education_Activity.pdf">informe de evaluación, pág. 17</a>). También indica que el impacto apenas se mide más allá de indicadores básicos de actividad (pág. 26).</p>
+        <p>La web oficial ya ofrece quince herramientas y versiones en catalán, euskera, gallego y valenciano. Este prototipo no las sustituye: propone otra forma de llegar a ellas y añade lo que falta.</p>
+        <h2 style="margin-top:2.5rem">Mejoras propuestas</h2>
+        <ul>
+          <li>Página principal más visual, con un ejemplo que se puede tocar.</li>
+          <li>Itinerarios según la etapa de la vida, con pasos que se pueden marcar.</li>
+          <li>Demostración de un asistente de educación financiera.</li>
+          <li>Test inicial y de seguimiento.</li>
+          <li>Simuladores de inflación, ahorro remunerado e interés compuesto.</li>
+        </ul>
+        <h2 style="margin-top:2.5rem">Relación con las recomendaciones de la evaluación</h2>
+        <p>La numeración corresponde a la <a href="https://www.bde.es/f/webbe/INF/MenuHorizontal/SobreElBanco/oficina_evaluaciones/PlanAccion_ResumidoEF_Esp-VF.pdf">respuesta del Banco de España a la evaluación</a>, de abril de 2026, que anuncia su estrategia para 2026-2030.</p>
+        <div class="tabla-caja" style="max-height:none"><table class="tabla apila">
+          <thead><tr><th scope="col">Lo que plantea el documento</th><th scope="col">Cómo lo recoge el prototipo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Priorizar centros educativos, colectivos vulnerables, y pymes y emprendedores (rec. 1)</th><td>Itinerario para autónomos y pymes, espacio para docentes y opciones de lectura: versión sencilla, texto grande, alto contraste y lectura en voz alta.</td></tr>
+            <tr><th scope="row">Web específica con herramientas de IA para docentes (rec. 4)</th><td>Preparador de sesiones con plantillas, que muestra cómo funcionaría la herramienta.</td></tr>
+            <tr><th scope="row">Apoyar al profesorado con materiales y formación (rec. 3)</th><td>Fichas de sesión imprimibles para Primaria, ESO, Bachillerato y FP.</td></tr>
+            <tr><th scope="row">Medir el aprovechamiento con test previos y posteriores (rec. 5)</th><td>Test inicial y de seguimiento con preguntas distintas, y comparación bloque a bloque.</td></tr>
+            <tr><th scope="row">Crear una base de datos con indicadores de las acciones (rec. 5)</th><td>Código anónimo de resultados y resumen de clase. Es una muestra a pequeña escala: el prototipo no almacena nada en un servidor.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 style="margin-top:2.5rem">Límites</h2>
+        <ul>
+          <li>El asistente y el preparador de sesiones no usan IA. Simulan la experiencia con textos preparados.</li>
+          <li>La versión sencilla está redactada con frases cortas, pero no sigue la norma de lectura fácil ni la han validado personas con dificultades de comprensión.</li>
+          <li>Los dos test no están validados. Una mejora entre uno y otro puede deberse a que uno resulte más fácil.</li>
+          <li>Los simuladores usan tipos constantes. Sirven para entender conceptos, no para prever resultados.</li>
+          <li>Falta probar la web con usuarios reales.</li>
+        </ul>
+        <h2 style="margin-top:2.5rem">Fuentes</h2>
+        <ul>
+          <li><a href="https://www.bde.es/f/webbe/INF/MenuHorizontal/SobreElBanco/oficina_evaluaciones/evaluaciones/Report_VF_Evaluation_of_the_Financial_Education_Activity.pdf">Evaluación de la actividad de educación financiera</a>, Banco de España (en inglés).</li>
+          <li><a href="https://www.bde.es/f/webbe/INF/MenuHorizontal/SobreElBanco/oficina_evaluaciones/PlanAccion_ResumidoEF_Esp-VF.pdf">Respuesta del Banco de España a la evaluación</a>, abril de 2026.</li>
+          <li><a href="https://www.finanzasparatodos.es/herramientas">Herramientas de la web oficial</a>, consultadas en diciembre de 2026.</li>
+          <li><a href="https://ine.es/dyngs/Prensa/IPC1126.htm">Índice de precios de consumo, noviembre de 2026</a>, INE.</li>
+          <li><a href="https://finantresnoticias.com/depositos/interes-medio-depositos-espana-235-por-ciento/">Tipo medio de los nuevos depósitos, octubre de 2026</a>, Finantres con datos del Banco de España.</li>
+          <li><a href="https://clientebancario.bde.es/pcb/es/blog/cuanto-cubre-el-fgd-.html">Cobertura del Fondo de Garantía de Depósitos</a>, Banco de España.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simuladores | Prototipo académico no oficial</title>
+  <meta name="description" content="Simuladores de inflación, ahorro remunerado e interés compuesto. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html" aria-current="page">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion">
+      <div class="ancho">
+        <h1>Simuladores</h1>
+        <div class="pestanas" role="tablist" aria-label="Elige un simulador"><button type="button" role="tab" id="tab-inflacion" aria-controls="panel-inflacion" aria-selected="true">Inflación</button><button type="button" role="tab" id="tab-ahorro" aria-controls="panel-ahorro" aria-selected="false">Ahorro remunerado</button><button type="button" role="tab" id="tab-compuesto" aria-controls="panel-compuesto" aria-selected="false">Interés compuesto</button></div>
+
+        <section id="panel-inflacion" role="tabpanel" aria-labelledby="tab-inflacion">
+          <h2>¿Cuánto valdrá tu dinero?</h2>
+          <p data-sencilla="Los precios suben. Tu dinero guardado compra menos cada año.">Guardar dinero no evita que pierda valor. Si los precios suben y tus ahorros no, cada año compras menos.</p>
+          <div class="sim">
+            <form onsubmit="return false" aria-label="Datos del simulador">
+            <div class="campo" data-campo="cantidad">
+              <label for="in-cantidad">Dinero guardado</label>
+              <div class="campo-fila"><input type="range" min="0" max="50000" step="500" value="10000" aria-label="Dinero guardado, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="in-cantidad" min="0" max="1000000" step="any" value="10000" aria-describedby="in-cantidad-e"><span>€</span></div></div>
+              <p class="error" id="in-cantidad-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="tasa">
+              <label for="in-tasa">Inflación anual</label>
+              <div class="campo-fila"><input type="range" min="0" max="12" step="0.1" value="2" aria-label="Inflación anual, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="in-tasa" min="0" max="25" step="any" value="2" aria-describedby="in-tasa-e"><span>%</span></div></div>
+              <div class="chips" role="group" aria-label="Valores de referencia"><button type="button" data-valor="2">2 %, objetivo del BCE</button><button type="button" data-valor="4">4 %, IPC de nov. 2026</button></div>
+              <p class="error" id="in-tasa-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="anios">
+              <label for="in-anios">Años</label>
+              <div class="campo-fila"><input type="range" min="1" max="50" step="1" value="10" aria-label="Años, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="in-anios" min="1" max="50" step="any" value="10" aria-describedby="in-anios-e"><span>años</span></div></div>
+              <p class="error" id="in-anios-e" role="alert"></p>
+            </div>
+            </form>
+            <div>
+              <div aria-live="polite">
+                <p class="resultado" data-sale="principal"></p>
+                <p data-sale="frase"></p>
+              </div>
+              <dl class="desglose">
+              <div><dt>Poder de compra que pierdes</dt><dd data-sale="pierde"></dd></div>
+              <div><dt>Necesitarías para comprar lo mismo</dt><dd data-sale="necesitas"></dd></div>
+              </dl>
+              <div class="grafico"></div>
+              <details><summary>Ver los datos año a año</summary><div class="tabla-caja" tabindex="0" role="region" aria-label="Datos año a año"><table class="tabla numeros"></table></div></details>
+              <p class="nota">Supone la misma inflación todos los años, algo que no ocurre en la realidad. Dato del IPC: <a href="https://ine.es/dyngs/Prensa/IPC1126.htm">INE, 15 de diciembre de 2026</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-ahorro" role="tabpanel" aria-labelledby="tab-ahorro" hidden>
+          <h2>¿Cuánto te queda de verdad?</h2>
+          <p data-sencilla="El banco te paga intereses. Una parte se va en impuestos.">Lo que anuncia el banco no es lo que ganas. Aquí ves tu saldo después de la retención y lo que valdrá con la subida de precios.</p>
+          <div class="sim">
+            <form onsubmit="return false" aria-label="Datos del simulador">
+            <div class="campo" data-campo="inicial">
+              <label for="ah-inicial">Ahorro inicial</label>
+              <div class="campo-fila"><input type="range" min="0" max="50000" step="500" value="5000" aria-label="Ahorro inicial, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="ah-inicial" min="0" max="1000000" step="any" value="5000" aria-describedby="ah-inicial-e"><span>€</span></div></div>
+              <p class="error" id="ah-inicial-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="mensual">
+              <label for="ah-mensual">Aportación al mes</label>
+              <div class="campo-fila"><input type="range" min="0" max="1500" step="10" value="100" aria-label="Aportación al mes, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="ah-mensual" min="0" max="20000" step="any" value="100" aria-describedby="ah-mensual-e"><span>€</span></div></div>
+              <p class="error" id="ah-mensual-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="tae">
+              <label for="ah-tae">TAE de la cuenta</label>
+              <div class="campo-fila"><input type="range" min="0" max="6" step="0.05" value="2.35" aria-label="TAE de la cuenta, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="ah-tae" min="0" max="15" step="any" value="2.35" aria-describedby="ah-tae-e"><span>%</span></div></div>
+              <div class="chips" role="group" aria-label="Valores de referencia"><button type="button" data-valor="2.35">2,35 %, media de depósitos</button></div>
+              <p class="error" id="ah-tae-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="inflacion">
+              <label for="ah-inflacion">Inflación anual</label>
+              <div class="campo-fila"><input type="range" min="0" max="12" step="0.1" value="2" aria-label="Inflación anual, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="ah-inflacion" min="0" max="25" step="any" value="2" aria-describedby="ah-inflacion-e"><span>%</span></div></div>
+              <div class="chips" role="group" aria-label="Valores de referencia"><button type="button" data-valor="2">2 %, objetivo del BCE</button><button type="button" data-valor="4">4 %, IPC de nov. 2026</button></div>
+              <p class="error" id="ah-inflacion-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="anios">
+              <label for="ah-anios">Años</label>
+              <div class="campo-fila"><input type="range" min="1" max="50" step="1" value="10" aria-label="Años, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="ah-anios" min="1" max="50" step="any" value="10" aria-describedby="ah-anios-e"><span>años</span></div></div>
+              <p class="error" id="ah-anios-e" role="alert"></p>
+            </div>
+            </form>
+            <div>
+              <div aria-live="polite">
+                <p class="resultado" data-sale="principal"></p>
+                <p data-sale="frase"></p>
+              </div>
+              <dl class="desglose">
+              <div><dt>Dinero puesto por ti</dt><dd data-sale="aportado"></dd></div>
+              <div><dt>Intereses antes de impuestos</dt><dd data-sale="brutos"></dd></div>
+              <div><dt>Retención del 19 %</dt><dd data-sale="retenido"></dd></div>
+              <div><dt>Valor a precios de hoy</dt><dd data-sale="real"></dd></div>
+              </dl>
+              <p data-sale="lectura"></p>
+              <div class="grafico"></div>
+              <details><summary>Ver los datos año a año</summary><div class="tabla-caja" tabindex="0" role="region" aria-label="Datos año a año"><table class="tabla numeros"></table></div></details>
+              <p class="nota">Supone que la TAE no cambia y que los intereses se abonan cada mes. Aplica solo la retención del 19 %: tu impuesto final puede ser mayor si tus rentas del ahorro son altas. El 2,35 % es la media de los nuevos depósitos a plazo de hogares en octubre de 2026, <a href="https://finantresnoticias.com/depositos/interes-medio-depositos-espana-235-por-ciento/">dato del Banco de España publicado por Finantres</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-compuesto" role="tabpanel" aria-labelledby="tab-compuesto" hidden>
+          <h2>¿Qué pasa si dejas crecer los intereses?</h2>
+          <p data-sencilla="Los intereses también ganan intereses. Con más años, más dinero.">Con interés compuesto, los intereses se suman al capital y generan más intereses. Al principio apenas se nota y con los años marca la diferencia.</p>
+          <div class="sim">
+            <form onsubmit="return false" aria-label="Datos del simulador">
+            <div class="campo" data-campo="inicial">
+              <label for="co-inicial">Cantidad inicial</label>
+              <div class="campo-fila"><input type="range" min="0" max="50000" step="500" value="1000" aria-label="Cantidad inicial, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="co-inicial" min="0" max="1000000" step="any" value="1000" aria-describedby="co-inicial-e"><span>€</span></div></div>
+              <p class="error" id="co-inicial-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="mensual">
+              <label for="co-mensual">Aportación al mes</label>
+              <div class="campo-fila"><input type="range" min="0" max="1500" step="10" value="100" aria-label="Aportación al mes, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="co-mensual" min="0" max="20000" step="any" value="100" aria-describedby="co-mensual-e"><span>€</span></div></div>
+              <p class="error" id="co-mensual-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="tasa">
+              <label for="co-tasa">Interés anual (TIN)</label>
+              <div class="campo-fila"><input type="range" min="0" max="12" step="0.1" value="4" aria-label="Interés anual (TIN), control deslizante"><div class="num"><input type="number" inputmode="decimal" id="co-tasa" min="0" max="30" step="any" value="4" aria-describedby="co-tasa-e"><span>%</span></div></div>
+              <p class="error" id="co-tasa-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="anios">
+              <label for="co-anios">Años</label>
+              <div class="campo-fila"><input type="range" min="1" max="60" step="1" value="30" aria-label="Años, control deslizante"><div class="num"><input type="number" inputmode="decimal" id="co-anios" min="1" max="60" step="any" value="30" aria-describedby="co-anios-e"><span>años</span></div></div>
+              <p class="error" id="co-anios-e" role="alert"></p>
+            </div>
+            <div class="campo" data-campo="veces">
+              <label for="co-veces">Los intereses se suman al capital</label>
+              <select id="co-veces"><option value="1">Una vez al año</option><option value="4">Cada trimestre</option><option value="12">Cada mes</option></select>
+            </div>
+            </form>
+            <div>
+              <div aria-live="polite">
+                <p class="resultado" data-sale="principal"></p>
+                <p data-sale="frase"></p>
+              </div>
+              <dl class="desglose">
+              <div><dt>Dinero puesto por ti</dt><dd data-sale="aportado"></dd></div>
+              <div><dt>Intereses ganados</dt><dd data-sale="intereses"></dd></div>
+              <div><dt>Ventaja sobre el interés simple</dt><dd data-sale="ventaja"></dd></div>
+              <div><dt>Tiempo para doblar el capital</dt><dd data-sale="doblar"></dd></div>
+              </dl>
+              <div class="grafico"></div>
+              <details><summary>Ver los datos año a año</summary><div class="tabla-caja" tabindex="0" role="region" aria-label="Datos año a año"><table class="tabla numeros"></table></div></details>
+              <p class="nota">Supone un interés constante, sin impuestos ni inflación. Las inversiones reales suben y bajan, y puedes perder dinero. Las deudas crecen de la misma forma si no las pagas.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/finanzas.js"></script>
+  <script src="js/grafico.js"></script>
+  <script src="js/simuladores.js"></script>
+</body>
+</html>

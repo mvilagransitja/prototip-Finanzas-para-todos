@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espacio para docentes | Prototipo académico no oficial</title>
+  <meta name="description" content="Preparador de sesiones y seguimiento de clase sin datos personales. Prototipo académico no oficial.">
+  <!-- Evita que los buscadores confundan este prototipo con la web oficial -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso sobre este sitio">
+    <div class="ancho"><p><strong>Prototipo académico no oficial.</strong> <span class="largo">No pertenece al Banco de España, la CNMV ni el Ministerio de Economía.</span> <a href="https://www.finanzasparatodos.es/">Web oficial</a></p></div>
+  </aside>
+
+  <header class="cabecera">
+    <div class="ancho">
+      <a class="marca" href="index.html">Finanzas para Todos<small>Propuesta académica de rediseño</small></a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul>
+          <li><a href="itinerarios.html">Itinerarios</a></li>
+          <li><a href="simuladores.html">Simuladores</a></li>
+          <li><a href="test.html">Test</a></li>
+          <li><a href="asistente.html">Asistente</a></li>
+          <li><a href="docentes.html" aria-current="page">Docentes</a></li>
+          <li><a href="sobre.html">Sobre el prototipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="herramientas">
+      <div class="ancho" role="group" aria-label="Opciones de lectura">
+        <button type="button" id="op-texto">Texto: normal</button>
+        <button type="button" id="op-contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="op-sencilla" aria-pressed="false">Versión sencilla</button>
+        <button type="button" id="op-voz" aria-pressed="false">Escuchar la página</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="seccion no-imprimir">
+      <div class="ancho">
+        <h1>Para tus clases</h1>
+        <p>Prepara una sesión y comprueba si ha funcionado. No hace falta registrarse ni recoger datos de los alumnos.</p>
+        <p class="anclas"><a href="#sesion">Preparar una sesión</a> <a href="#clase">Ver el resultado de mi clase</a> <a href="https://www.finanzasparatodos.es/participa/profesores">Materiales oficiales para profesores</a></p>
+      </div>
+    </div>
+    <section class="seccion tenue" id="sesion">
+      <div class="ancho sim">
+        <div class="no-imprimir">
+          <h2>Preparar una sesión</h2>
+          <p class="nota"><strong>Demostración.</strong> Combina plantillas ya escritas. La versión real usaría una IA para adaptarlas a cada grupo, con revisión del docente.</p>
+          <form class="form-corto" id="form-sesion" onsubmit="return false">
+            <div><label for="s-etapa">Etapa</label><select id="s-etapa"><option value="primaria">Primaria (3.er ciclo)</option><option value="eso" selected>ESO</option><option value="bach">Bachillerato</option><option value="fp">Formación Profesional</option></select></div>
+            <div><label for="s-tema">Tema</label><select id="s-tema"><option value="inflacion">Inflación y ahorro</option><option value="interes">Interés compuesto</option><option value="riesgo">Riesgo e inversión</option><option value="presupuesto">Presupuesto y crédito</option><option value="fraude">Fraude y protección</option></select></div>
+            <div><label for="s-tiempo">Duración</label><select id="s-tiempo"><option value="30">30 minutos</option><option value="55" selected>55 minutos</option></select></div>
+            <div><button class="boton" type="button" id="imprimir">Imprimir la ficha</button></div>
+          </form>
+        </div>
+        <div class="ficha" id="ficha" aria-live="polite" style="background:var(--fondo)"></div>
+      </div>
+    </section>
+    <section class="seccion no-imprimir" id="clase">
+      <div class="ancho">
+        <h2>Ver el resultado de mi clase</h2>
+        <p>Pide a tus alumnos el código que aparece al terminar cada <a href="test.html">test</a>. Pega aquí los códigos del inicial y del seguimiento, sin nombres, y verás la media del grupo en cada bloque.</p>
+        <form id="form-codigos">
+          <label for="codigos">Códigos, separados por espacios o en líneas distintas</label>
+          <textarea id="codigos" rows="4" style="max-width:44rem;display:block" placeholder="A-21012 B-22112"></textarea>
+          <div class="acciones"><button class="boton">Calcular el resumen</button><button class="boton linea" type="button" id="ejemplo">Probar con datos inventados</button></div>
+        </form>
+        <div id="resumen" aria-live="polite" style="margin-top:2rem;max-width:44rem"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p><strong>Este sitio es un prototipo académico no oficial.</strong> Propone mejoras para la web Finanzas para Todos y no tiene relación con los promotores del Plan de Educación Financiera. La información es educativa y no es asesoramiento financiero.</p>
+      <p>No usa cookies ni envía datos. Tus resultados se guardan solo en este navegador.</p>
+      <p><a href="https://www.finanzasparatodos.es/">Web oficial de Finanzas para Todos</a></p>
+    </div>
+  </footer>
+
+  <script src="js/comun.js"></script>
+  <script src="js/docentes.js"></script>
+</body>
+</html>
